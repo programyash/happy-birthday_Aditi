@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Aditi, From Yash</title><meta name="theme-color" content="#c4e3fa">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="journey.css"></head><body>
+<aside aria-label="Soundtrack">
+<button id="music" aria-label="Play music" title="Play music"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg><i></i></button>
+<button id="options" aria-label="Sound settings" aria-expanded="false">⌄</button>
+<div id="mix" hidden><button id="mute">Mute</button><label>Volume<input type="range" min="0" max="100" value="42" id="volume"></label><label><input id="effects" type="checkbox" checked> Sound effects</label><small id="message" role="status"></small></div>
+</aside>
+<audio id="song" preload="none" loop></audio>
+<main>
+<section id="welcome">
+<div class="sky"></div>
+<div class="float left"><figure><img src="thumb/3.webp" alt="Aditi and Yash together"><figcaption>Us, always ♡</figcaption></figure></div>
+<div class="float right"><figure><img src="thumb/21.webp" alt="Aditi in red"><figcaption>Birthday girl!</figcaption></figure></div>
+<div class="intro"><span class="tape">To future doctor</span>
+<h1>Happy Birthday,<em>Aditi!<svg viewBox="0 0 320 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path pathLength="1" d="M6 35Q139 1 278 21Q146 18 72 41M282 22C257 -3 288 -6 292 10C308 -9 324 12 286 32Z"/></svg></em></h1>
+<p>From Class 7 to your white coat.<br>Over ten years of friendship, wrapped up for you.</p>
+<button class="cta" id="open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 11v10h16V11M2 7h20v4H2ZM12 7v14M12 7C2 8 5 -4 12 7C19 -4 22 8 12 7Z"/></svg>Open your gift</button>
+</div>
+<div class="sign">With love, Yash <b>♡</b></div>
+</section>
+<section id="school" hidden></section><section id="quest" hidden></section><div id="story" hidden></div>
+<section id="album" hidden><div class="eyeline">Our photo album</div><h2>Little pieces of us</h2>
+<div id="stage"><button id="flat" aria-label="Open photo"></button></div>
+<div class="controls"><button id="prev" aria-label="Previous photo">‹</button><output id="position"></output><button id="next" aria-label="Next photo">›</button></div>
+<div id="prints"></div>
+<div class="movie"><div><span class="hand">A little motion picture</span><h2>Navratri,<br>in gold</h2></div><video controls playsinline preload="none" aria-label="Aditi at Navratri"></video></div>
+<button class="cta" id="play">The friendship memory test</button></section>
+<section id="games" hidden></section>
+<section id="letter" hidden></section>
+<section id="finale" hidden></section>
+</main>
+<dialog><button id="close" aria-label="Close photo">×</button><button id="before" aria-label="Previous photo">‹</button><div id="viewer"></div><button id="after" aria-label="Next photo">›</button><output id="count"></output></dialog>
+<script src="main.js" defer></script></body></html>

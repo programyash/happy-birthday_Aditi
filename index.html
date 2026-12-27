@@ -3,7 +3,50 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>For Aditi, From Yash</title><meta name="theme-color" content="#c4e3fa">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="journey.css"></head><body>
+<link rel="stylesheet" href="journey.css">
+<script>
+(() => {
+  const ua = navigator.userAgent || '';
+  const phoneOrTablet = navigator.userAgentData?.mobile === true ||
+    /Android|iPhone|iPad|iPod|Windows Phone|Mobile|Tablet|Silk|Kindle/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const smallScreen = matchMedia('(max-width: 767px)').matches;
+  const handheldLandscape = matchMedia('(pointer: coarse) and (max-width: 1024px)').matches;
+  document.documentElement.classList.toggle('laptop-only', phoneOrTablet || smallScreen || handheldLandscape);
+})();
+</script>
+<style>
+#phone-gate{display:none}
+html.laptop-only,html.laptop-only body{min-height:100%;background:#c4e3fa}
+html.laptop-only body>main,html.laptop-only body>aside,html.laptop-only body>audio,html.laptop-only body>dialog{display:none!important}
+html.laptop-only #phone-gate{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:max(24px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));text-align:center;overflow:hidden}
+.phone-card{position:relative;width:min(100%,420px);padding:35px 24px 30px;border-radius:28px;background:#fffef9;border:1px solid white;box-shadow:0 20px 55px #152c5122,0 4px 0 #a9cee7;color:#152c51}
+.phone-card::before,.phone-card::after{position:absolute;color:#be305a;font:30px Book,Georgia,serif;pointer-events:none}
+.phone-card::before{content:'✦';top:16px;left:22px}
+.phone-card::after{content:'♡';right:24px;bottom:20px;transform:rotate(14deg)}
+.phone-illustration{width:96px;height:82px;margin:0 auto 18px;display:grid;place-items:center;background:#ffdf68;border-radius:24px;transform:rotate(-5deg);box-shadow:0 5px 0 #e1bb4d;font-size:48px;line-height:1}
+.phone-card h1{font:clamp(30px,8vw,42px)/1.12 Book,Georgia,serif;letter-spacing:-.045em;overflow-wrap:anywhere;margin:16px 0}
+.phone-card p{font:17px/1.55 Sans,system-ui,sans-serif;margin:13px 0}
+.phone-card .phone-note{color:#be305a;font:26px/1.12 Hand,cursive;margin:18px 0 23px}
+.phone-card .phone-action{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:13px 22px;background:#152c51;color:white;border:0;border-radius:50px;font:bold 15px Sans,system-ui,sans-serif;min-height:48px}
+.phone-card .phone-status{display:block;min-height:23px;font:13px/1.4 Sans,system-ui,sans-serif;margin-top:12px}
+.phone-card .phone-link{font:13px/1.5 Sans,system-ui,sans-serif;overflow-wrap:anywhere;user-select:all;display:block;margin:12px 0 0}
+.phone-card .phone-link[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.phone-card *{transition:none!important}}
+</style></head><body>
+<section id="phone-gate" aria-labelledby="phone-title">
+  <article class="phone-card">
+    <div class="phone-illustration" aria-hidden="true">💻</div>
+    <span class="tape">A little favour, Future Doctor</span>
+    <h1 id="phone-title">Aditididiididididi…<br>Seriously? 😂</h1>
+    <p>I made an entire birthday adventure for you and you opened it on your phone? 😭</p>
+    <p><strong>Open this same link on a laptop or desktop.</strong><br>The surprises need a bigger screen!</p>
+    <p class="phone-note">Come on, can’t you do this much for me? 😂❤️</p>
+    <button class="phone-action" id="copy-gift" type="button">Copy the birthday link</button>
+    <small class="phone-status" id="copy-status" role="status" aria-live="polite"></small>
+    <span class="phone-link" id="gift-link" hidden></span>
+  </article>
+</section>
 <aside aria-label="Soundtrack">
 <button id="music" aria-label="Play music" title="Play music"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg><i></i></button>
 <button id="options" aria-label="Sound settings" aria-expanded="false">⌄</button>
@@ -13,8 +56,8 @@
 <main>
 <section id="welcome">
 <div class="sky"></div>
-<div class="float left"><figure><img src="thumb/3.webp" alt="Aditi and Yash together"><figcaption>Us, always ♡</figcaption></figure></div>
-<div class="float right"><figure><img src="thumb/21.webp" alt="Aditi in red"><figcaption>Birthday girl!</figcaption></figure></div>
+<div class="float left"><figure><img loading="lazy" src="thumb/3.webp" alt="Aditi and Yash together"><figcaption>Us, always ♡</figcaption></figure></div>
+<div class="float right"><figure><img loading="lazy" src="thumb/21.webp" alt="Aditi in red"><figcaption>Birthday girl!</figcaption></figure></div>
 <div class="intro"><span class="tape">To future doctor</span>
 <h1>Happy Birthday,<em>Aditi!<svg viewBox="0 0 320 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path pathLength="1" d="M6 35Q139 1 278 21Q146 18 72 41M282 22C257 -3 288 -6 292 10C308 -9 324 12 286 32Z"/></svg></em></h1>
 <p>From Class 7 to your white coat.<br>Over ten years of friendship, wrapped up for you.</p>
@@ -34,4 +77,21 @@
 <section id="finale" hidden></section>
 </main>
 <dialog><button id="close" aria-label="Close photo">×</button><button id="before" aria-label="Previous photo">‹</button><div id="viewer"></div><button id="after" aria-label="Next photo">›</button><output id="count"></output></dialog>
+<script>
+if (document.documentElement.classList.contains('laptop-only')) {
+  const button = document.getElementById('copy-gift');
+  const status = document.getElementById('copy-status');
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      status.textContent = 'Copied! See you on the big screen. ♡';
+    } catch {
+      const link = document.getElementById('gift-link');
+      link.textContent = location.href;
+      link.hidden = false;
+      status.textContent = 'Press and hold the link below to copy it.';
+    }
+  });
+}
+</script>
 <script src="main.js" defer></script></body></html>

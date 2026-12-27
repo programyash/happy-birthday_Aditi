@@ -1,3 +1,5 @@
+// Phones and tablets receive the laptop invitation without initializing the adventure.
+if (!document.documentElement.classList.contains('laptop-only')) {
 const $=s=>document.querySelector(s),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 const file=p=>window.embedded?.[p]||p,load=p=>import(file('./'+p+'.js'))
 const photos=[3,21,5,25,1,31,0,4,17,15,20,22,23,24,19,14,13,6,7,8,9,10,11,12,26,27,28,29,30,32,2,16]
@@ -74,3 +76,5 @@ async function enter(){
 $('#play').onclick=async()=>{video.pause();(await adventure).resumeGame()}
 history.scrollRestoration='manual'
 new IntersectionObserver(([e])=>e.target.classList.toggle('rest',!e.isIntersecting)).observe($('#welcome'))
+
+}
